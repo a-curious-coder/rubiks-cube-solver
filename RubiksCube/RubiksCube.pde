@@ -1544,6 +1544,11 @@ void thistlethwaiteAlgorithm()	{
 	}
 
 void kociembaAlgorithm()	{
+	if(es_co_tablek == null)	{
+		gPrint("Press Load Pruning Tables first.");
+		solving = false;
+		return;
+	}
 	cube.optimalSolver();
 	cube.kociembaSolver.solve();
 }

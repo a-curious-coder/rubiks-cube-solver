@@ -154,7 +154,7 @@ void loadPruningTables() {
                 create_es_co_table();
             }
         }
-        if(es_co_tablek[0] == 0)    { 
+        if(es_co_tablek == null)    { 
             if(read_table_to_array("es_co")) {
                 gPrint("Loaded es_co_tablek.txt");
             } else {
