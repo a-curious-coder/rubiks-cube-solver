@@ -28,7 +28,6 @@ class Korfs {
     // Solves the cube using Korf's Algorithm
     void solve()    {
         outputBox.append("Korf's Algorithm\n");
-        ksolveRunning = true;
         if(cube.solved())   {
             println("Cube is already solved?");
             return;
@@ -54,6 +53,7 @@ class Korfs {
             }
         // End Region: Check cube for invalid cubies
 
+        ksolveRunning = true;
         println("\nDepth\tNodes\tTime");
         outputBox.append("Depth" + t + "Nodes" + t + "Time\n");
         long start = System.currentTimeMillis(); // Start timer
