@@ -57,7 +57,7 @@ class Thistlethwaite  {
         outputBox.append("\n");
 
         // Stage 2 Of Solve
-        if (!cornersOriented(cube) && !eSliceEdges(cube))  {
+        if (!cornersOriented(cube) || !eSliceEdges(cube))  {
             getGroup(stage); // Orient corners and place appropriate edges to E slice, between U and D, of cube.
         } else {
             g2 = true;
@@ -74,7 +74,7 @@ class Thistlethwaite  {
         
         // Stage 3 Of Solve
         start = System.currentTimeMillis();
-        if (!cornersPermutated(cube) && !allEdgesInCorrectSlice(cube)) {
+        if (!cornersPermutated(cube) || !allEdgesInCorrectSlice(cube)) {
             // println("Trying to get G3");
             getGroup(stage); // Permutate cubies until F/B colours are on F/B faces and U/D colours are on U/D faces. 
         } else {
@@ -105,7 +105,7 @@ class Thistlethwaite  {
         testing = false;
         thistlethwaiteRunning = false;
         solving = false;
-        solved = true;
+        solved = cube.solved();
         return;
     }
 
@@ -350,38 +350,12 @@ void returnSolution(String solution)   {
     }
     
     /**
-    * Checks if the corners of the cube are permutated in a specific way that suits G4 stage.
+    * Checks if half turns alone can put every corner in place. The table holds 0 for exactly those 96 corner orders.
     * @param    tmp Cube we're evaluating
     * @return   boolean If corners are permutated the way we want, return true; else false.
     */
     boolean cornersPermutated(Cube2 tmp)    {
-        //String[] tmpNames = {"UFL", "UBL", "UBR", "UFR",
-                //"DFL", "DBL", "DBR", "DFR",
-                //"FDL", "FUL", "FUR", "FDR",
-                //"BDL", "BUL", "BUR", "BDR",
-                //"RDF", "RUF", "RUB", "RDB",
-                //"LDF", "LUF", "LUB", "LDB"};
-        // Extract the colours of the corresponding facelets.
-        // byte UFL = tmp.cornerColours[0];
-        // byte LUF = tmp.cornerColours[21];
-        int UFL = tmp.corners_p[0];
-        int UBL = tmp.corners_p[1];
-        int UBR = tmp.corners_p[2];
-        int UFR = tmp.corners_p[3];
-
-        int DFL = tmp.corners_p[4];
-        int DBL = tmp.corners_p[5];
-        int DBR = tmp.corners_p[6];
-        int DFR = tmp.corners_p[7];
-        if((UFL == 1 || UFL == 3 || UFL == 6 || UFL == 8) &&
-            (UBL == 2 || UBL == 4 || UBL == 5 || UBL == 7) &&
-            (UBR == 1 || UBR == 3 || UBR == 6 || UBR == 8) &&
-            (UFR == 2 || UFR == 4 || UFR == 5 || UFR == 7) &&
-            (DFL == 5 || DFL == 7 || DFL == 2 || DFL == 4) &&
-            (DBL == 1 || DBL == 3 || DBL == 6 || DBL == 8) &&
-            (DBR == 5 || DBR == 7 || DBR == 2 || DBR == 4) &&
-            (DFR == 1 || DFR == 3 || DFR == 6 || DFR == 8)) return true;
-        return false;
+        return corner_p_ms_table[tmp.encode_corners_p() * 70] == 0;
     }
     
     /**

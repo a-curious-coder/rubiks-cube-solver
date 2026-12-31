@@ -1538,6 +1538,11 @@ void humanAlgorithm()	{
 }
 
 void thistlethwaiteAlgorithm()	{
+	if(corner_p_ms_table[70] == 0)	{
+		gPrint("Press Load Pruning Tables first.");
+		solving = false;
+		return;
+	}
 	while(sequence.size() > 0 || sequenceRunning)	delay(200);
 	cube.tsolve();
 	cube.thistlethwaite.solve();
