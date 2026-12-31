@@ -492,7 +492,6 @@ void create_e_slice_table()  {
                     // Iterate the number of new states that have been found thus far
                     newStates++;
                 }
-                c = new Cube2();
             }
         }
         depth++;
@@ -536,7 +535,6 @@ void create_ms_slice_table()    {
                     ms_slice_table[ms_index] = depth + 1;
                     newStates++;
                 }
-                c = new Cube2();
             }
         }
         depth++;
@@ -590,7 +588,6 @@ void create_half_turn_table()  {
                     half_turn_table[half_turn_index] = depth + 1;
                     newStates++; 
                 }
-                c = new Cube2();
             }
         }
         depth++;
@@ -663,8 +660,6 @@ void create_es_eo_table()   {
                         es_eo_table[combined_index] = bresult;
                         newStates++;
                     }
-                    // Reset cube
-                    c = new Cube2();
                 }
             }
         }
@@ -735,8 +730,6 @@ void create_eo_co_table()   {
                         eo_co_table[combined_index] = bresult;
                         newStates++;
                     }
-                    // Reset cube
-                    c = new Cube2();
                 }
             }
         }
@@ -806,8 +799,6 @@ void create_es_co_table()   {
                         es_co_table[combined_index] = bresult;
                         newStates++;
                     }
-                    // Reset cube
-                    c = new Cube2();
                 }
             }
         }
@@ -879,8 +870,6 @@ void create_es_co_tablek()   {
                         es_co_tablek[combined_index] = bresult;
                         newStates++;
                     }
-                    // Reset cube
-                    c = new Cube2();
                 }
             }
         }
@@ -963,8 +952,6 @@ void create_kg2_table() {
                             kg2_table[combined_index] = bresult;
                             newStates++;
                         }
-                        // Reset cube
-                        c = new Cube2();
                     }
                 }
             }
@@ -1058,7 +1045,6 @@ void create_corner_p_ms_table()   {
                         corner_p_ms_table[combined_index] = bresult;
                         newStates++;
                     }
-                    c = new Cube2();
                 }
             }
         }
