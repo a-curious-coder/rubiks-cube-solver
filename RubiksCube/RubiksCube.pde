@@ -138,6 +138,10 @@ void setup() {
 	surface.setTitle("Rubik's Cube Solver");
 	frameRate(60);
 	init();
+	if(args != null && args[0].equals("selfcheck"))	{
+		noLoop();
+		thread("selfCheck");
+	}
 }
 
 // Draws everything within the Rubik's Cube emulator

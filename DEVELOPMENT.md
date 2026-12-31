@@ -2,6 +2,7 @@
 
 This is the development write-up from the final year project (2021): what was built, what went wrong and why. To run the program, read the [README](README.md).
 
+- [Check a change](#check-a-change)
 - [Stages](#stages)
 - [Problems and fixes](#problems-and-fixes)
 - [A faster cube](#a-faster-cube)
@@ -9,6 +10,10 @@ This is the development write-up from the final year project (2021): what was bu
 - [Goals and background](#goals-and-background)
 - [Notation](#notation)
 - [References](#references)
+
+## Check a change
+
+`processing cli --sketch=<full path to RubiksCube> --run selfcheck` must print `Self-check passed`. The first run also builds two pruning tables, so it takes longer. It does not test Kociemba or the two large tables.
 
 ## Stages
 
