@@ -667,7 +667,7 @@ void controlEvent(ControlEvent theEvent) {
 			init();
 			break;
 		case 8:
-			dim--;
+			if(dim > 1)	dim--;
 			init();
 			break;
 		case 9:
