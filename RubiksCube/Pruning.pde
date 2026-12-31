@@ -38,6 +38,7 @@ String directory = System.getProperty("user.dir");
 String tableDirectory;
 
 // Load the pruning tables to the corresponding byte arrays
+// Entry 0 can be the solved cube, which is always 0. The checks below read an entry that is never 0 in a loaded table.
 void loadPruningTables() {
     tableDirectory = sketchPath("pruningtables") + File.separator;
     new File(tableDirectory).mkdir();
@@ -61,7 +62,7 @@ void loadPruningTables() {
     }
     
     if(checkbox.getItem(0).getState())    {
-        if(edges_o_table[0] == 0)    { // If table is already loaded, no need to load it again.
+        if(edges_o_table[1] == 0)    { // If table is already loaded, no need to load it again.
             if (read_table_to_array("eo"))    {
                 gPrint("Loaded edges_o.txt");
                 outputBox.setLabel("Loaded edges_o.txt");
@@ -73,16 +74,14 @@ void loadPruningTables() {
         }
     } else {
         // Resets pruning table values to defaults - becoming useless. (For when we don't want to use certain tables)
-        if(edges_o_table[0] != 0)  { 
-            gPrint("Unloading edoptioges_o pruning table.");
-            for(byte b : edges_o_table) {
-                b = 0;
-            }
+        if(edges_o_table[1] != 0)  { 
+            gPrint("Unloading edges_o pruning table.");
+            Arrays.fill(edges_o_table, (byte) 0);
         }
     }
 
     if(checkbox.getItem(1).getState())    {
-        if(edges_p_table[0] == 0)    { 
+        if(edges_p_table[1] == 0)    { 
             if (read_table_to_array("ep"))    {
                 gPrint("Loaded edges_p.txt");
             } else  {
@@ -91,16 +90,14 @@ void loadPruningTables() {
             }
         }
     } else {
-        if(edges_p_table[0] != 0)    {
+        if(edges_p_table[1] != 0)    {
             gPrint("Unloading edges_p pruning table.");
-            for(byte b : edges_p_table) {
-                b = 0;
-            }
+            Arrays.fill(edges_p_table, (byte) 0);
         }
     }
 
     if(checkbox.getItem(2).getState())    {
-        if(corners_o_table[0] == 0)    { 
+        if(corners_o_table[1] == 0)    { 
             if (read_table_to_array("co"))  {
                 gPrint("Loaded Corner Orientation Table");
             } else {
@@ -109,16 +106,14 @@ void loadPruningTables() {
             }
         }
     } else {
-        if(corners_o_table[0] != 0)    {
+        if(corners_o_table[1] != 0)    {
             gPrint("Unloading corners_o pruning table.");
-            for(byte b : corners_o_table) {
-                b = 0;
-            }
+            Arrays.fill(corners_o_table, (byte) 0);
         }
     }
     
     if(checkbox.getItem(3).getState())    {
-        if(corners_p_corners_o_table[0] == 0)    { 
+        if(corners_p_corners_o_table[1] == 0)    { 
             if (read_table_to_array("cop")) {
                 gPrint("Loaded corners_op.txt");
             } else {
@@ -127,11 +122,9 @@ void loadPruningTables() {
             }
         }
     } else {
-        if(corners_p_corners_o_table[0] != 0)    { 
+        if(corners_p_corners_o_table[1] != 0)    { 
             gPrint("Unloading corners_p_corners_o_table pruning table.");
-            for(byte b : corners_p_corners_o_table) {
-                b = 0;
-            }
+            Arrays.fill(corners_p_corners_o_table, (byte) 0);
         }
     }
     
@@ -155,14 +148,13 @@ void loadPruningTables() {
     } else {
         if(es_co_table[0] != 0)    { 
             gPrint("Unloading  es_co_table pruning table.");
-            for(byte b : es_co_table) {
-                b = 0;
-            }
+            Arrays.fill(es_co_table, (byte) 0);
+            es_co_tablek = null;
         }
     }
 
     if(checkbox.getItem(5).getState())    {
-        if(corner_p_ms_table[0] == 0)    { 
+        if(corner_p_ms_table[70] == 0)    { 
             if(read_table_to_array("cp_ms")) {
                 gPrint("Loaded corner_p_ms_table.txt");
             } else {
@@ -172,11 +164,9 @@ void loadPruningTables() {
         }
     } else {
         // gPrint(corner_p_ms_table[0] + "");
-        if(corner_p_ms_table[0] != 0)    { 
+        if(corner_p_ms_table[70] != 0)    { 
             gPrint("Unloading  corner_p_ms_table pruning table.");
-            for(byte b : corner_p_ms_table) {
-                b = 0;
-            }
+            Arrays.fill(corner_p_ms_table, (byte) 0);
         }
     }
 
@@ -203,14 +193,12 @@ void loadPruningTables() {
         // gPrint(es_eo_table[0] + "");
         if(es_eo_table[0] != 0)    { 
             gPrint("Unloading  es_eo_table pruning table.");
-            for(byte b : es_eo_table) {
-                b = 0;
-            }
+            Arrays.fill(es_eo_table, (byte) 0);
         }
     }
 
     if(checkbox.getItem(9).getState())    {
-        if(eo_co_table[0] == 0)    { 
+        if(eo_co_table[1] == 0)    { 
             if(read_table_to_array("eo_co")) {
                 gPrint("Loaded eo_co_table.txt");
             } else {
@@ -220,11 +208,9 @@ void loadPruningTables() {
         }
     } else {
         // gPrint(es_eo_table[0] + "");
-        if(eo_co_table[0] != 0)    { 
+        if(eo_co_table[1] != 0)    { 
             gPrint("Unloading  eo_co_table pruning table.");
-            for(byte b : eo_co_table) {
-                b = 0;
-            }
+            Arrays.fill(eo_co_table, (byte) 0);
         }
     }
 
