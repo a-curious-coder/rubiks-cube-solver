@@ -16,12 +16,12 @@ You need [Processing 4](https://processing.org/download/).
    git clone https://github.com/a-curious-coder/rubiks-cube-solver
    ```
 
-2. **Add three libraries.** In Processing, open the library manager from the **Sketch** menu. Install **PeasyCam**, **ControlP5** and **Sound**.
+2. **Add two libraries.** In Processing, open the library manager from the **Sketch** menu. Install **PeasyCam** and **ControlP5**.
 3. **Run it.** Open `RubiksCube/RubiksCube.pde` and press the play button.
 
-**It worked if** a solved cube appears and the console prints `There are 18 available moves`. An error about `sample.mp3` is normal: that sound is optional.
+**It worked if** a solved cube appears and the console prints `There are 18 available moves`.
 
-**It failed?** `The package "processing.sound" does not exist` means that a library from step 2 is missing. For any other fault, [open an issue](https://github.com/a-curious-coder/rubiks-cube-solver/issues).
+**It failed?** `The package “peasy” does not exist` means that a library from step 2 is missing. For any other fault, [open an issue](https://github.com/a-curious-coder/rubiks-cube-solver/issues).
 
 ## Solve a cube
 
@@ -29,7 +29,7 @@ You need [Processing 4](https://processing.org/download/).
 2. Open **dropdown** and select **Human Algorithm**.
 3. Press **Solve**. The log shows `Cube is solved!`.
 
-**The other methods** are Thistlethwaite, Kociemba, Korf and a 2x2x2 solver. For the first three, press **Load Pruning Tables** first. The first load builds the tables and is slow.
+**The other methods** (Thistlethwaite, Kociemba, Korf and a 2x2x2 solver) are experiments. The first three need pruning tables, and building those currently crashes on a fresh clone.
 
 **Keys:** press **Help** in the program.
 

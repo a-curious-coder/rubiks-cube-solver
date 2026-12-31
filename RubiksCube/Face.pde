@@ -68,7 +68,4 @@ class Face {
         this.value = s;
     }
     
-    color getColour() {
-        return c;
-    }
 }

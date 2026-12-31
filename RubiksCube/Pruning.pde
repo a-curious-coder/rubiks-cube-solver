@@ -19,29 +19,20 @@ int[] ms_comb_to_index = new int[4096];
 ArrayList<Integer> ms_index_to_comb = new ArrayList(); // Custom size
 
 int[] half_turn_table;
-int[] half_turn_comb_to_index;
-ArrayList<Integer> half_turn_index_to_comb;
 
-byte[] corner_p_g3_table;
 byte[] corners_o_table = new byte[2187];
-byte[] corners_p_table = new byte[96];
 
-int[] double_turn_table = new int[663552];
 
 // Kociemba
 byte[] es_co_table = new byte[2187*495];
 byte[] es_eo_table = new byte[495*2048];
 byte[] eo_co_table = new byte[2187*2048];
-byte[] es_eo_co_table;
 byte[] es_co_tablek;
 byte[] corner_p_ms_table = new byte[40320*70];
 
 byte[] kg2_table = new byte[1];
 
-byte[] edges_p_tablek = new byte[1];
-byte[] corners_p_tablek = new byte[1];
 
-int[] tableDepths = new int[3];
 
 String directory = System.getProperty("user.dir");
 
@@ -247,22 +238,6 @@ void loadPruningTables() {
         }
     }
 
-    if(edges_p_tablek[0] == 0)    { 
-        if(read_table_to_array("epk")) {
-            gPrint("Loaded edges_pk.txt");
-        } else {
-            gPrint("Creating edges_pk.txt");
-            create_edges_p_tablek();
-        }
-    } 
-    if(corners_p_tablek[0] == 0)    { 
-        if(read_table_to_array("cok")) {
-            gPrint("Loaded corners_p_tablek.txt");
-        } else {
-            gPrint("Creating corners_p_tablek.txt");
-            create_corners_p_tablek();
-        }
-    } 
 
     if(kg2_table[0] == 0)    { 
         if(read_table_to_array("kg2")) {
@@ -273,9 +248,7 @@ void loadPruningTables() {
         }
     } 
 
-    // create_K1_table(); // Limited by array size - have to incorporate wrangling later
     // create_half_turn_table();
-    // create_double_turn_table();
     long end = System.currentTimeMillis();
     float duration = (end - start) / 1000F;
     gPrint("Took " + duration + "s to load all pruning tables");
@@ -331,7 +304,6 @@ void create_corners_op_table()   {
         start = System.currentTimeMillis();
         println((int)depth + "\t" + newPositions + "\t" + totalPositions + "\t" + duration + "s");
     }
-    tableDepths[1] = depth;
     writeBytesToFile(directory + "corners_op.txt", corners_p_corners_o_table);
 }
 
@@ -388,7 +360,6 @@ void create_edges_p_table() {
         start = System.currentTimeMillis();
         println((int)depth + "\t" + newPositions + "\t" + totalPositions + "\t" + duration + "s");
     }
-    tableDepths[0] = depth;
     try {
         FileOutputStream stream = new FileOutputStream(directory + "edges_p.txt");
         stream.write(edges_p_table);
@@ -442,7 +413,6 @@ void create_edges_o_table()  {
         start = System.currentTimeMillis();
         println((int)depth + "\t" + newPositions + "\t" + totalPositions + "\t" + duration + "s");
     }
-    tableDepths[2] = depth;
     
     // Write the information to a file here
     writeBytesToFile(directory + "edges_o.txt", edges_o_table);
@@ -491,7 +461,6 @@ void create_corners_o_table()   {
         start = System.currentTimeMillis();
         println((int)depth + "\t" + newPositions + "\t" + totalPositions + "\t" + duration + "s");
     }
-    tableDepths[1] = depth;
 
     writeBytesToFile(directory + "corners_o.txt", corners_o_table);
 }
@@ -601,8 +570,6 @@ void create_ms_slice_table()    {
 void create_half_turn_table()  {
     half_turn_table = new int[40320];
 
-    // half_turn_comb_to_index = new int[40320];
-    // half_turn_index_to_comb = new ArrayList();
 
     String[] moves = { "U2", "L2", "F2", "R2", "B2", "D2"};
     
@@ -614,11 +581,7 @@ void create_half_turn_table()  {
     }
 
     half_turn_table[c.encode_corners_p()] = 0;
-    // half_turn_index_to_comb.add(c.encode_corners_p());
-    // half_turn_comb_to_index[half_turn_index_to_comb.get(ctr)] = 0;
     // ctr++;
-    // half_turn_table[half_turn_comb_to_index[c.encode_corners_p()]] = 0;
-    // println(half_turn_comb_to_index[c.encode_corners_p()] + "\t" + 0);
 
     println("Generating complete pruning table \"half_turn_table\"\n");
     println("Depth\tNew\tTotal\tTime\n0\t1\t1\tN/A");
@@ -950,63 +913,6 @@ void create_es_co_tablek()   {
 }
 // KOCIEMBA G1 TO G2
 
-void create_edges_p_tablek()    {
-    int depth = 0, totalStates = 0, newStates = 1;
-    String[] moves = {"U", "U2", "U'", "L2", "F2", "R2", "B2", "D", "D2", "D'"};
-    for(int i = 0; i < edges_p_tablek.length; i++) {
-        edges_p_tablek[i] = -1;
-    }
-    // Fresh cube
-    Cube2 c = new Cube2();
-
-    // edge orientation index
-    int edge_p_index = c.encode_edges_p();
-    
-    edges_p_tablek[edge_p_index] = 0;
-
-    long start = System.currentTimeMillis();
-    println("Generating complete pruning table \"edges_p_tablek\"\n");
-    println("Depth\tNew\tTotal\tTime\n0\t1\t1\tN/A");
-    println(edges_p_tablek.length);
-    while(newStates != 0)    {
-        // Reset new states
-        newStates = 0;
-        for(int i = 0; i < edges_p_tablek.length; i++)  {
-            if(edges_p_tablek[i] != depth)   continue;
-            // println("Found 1 ");
-            // print(j, index_to_comb.size() ,index_to_comb.get(j));
-            for(String move : moves)    {
-                // Convert index to new cube corner orientation sub state
-                c.decode_edges_p(i);
-
-                // Test move on new cube state
-                c.applyAlgorithm(move);
-
-                // The lexi index values corresponding to substate
-                edge_p_index = c.encode_edges_p();
-
-                // If pruning table has an invalid entry, replace with depth value
-                if(edges_p_tablek[edge_p_index] == -1) {
-                    int result = depth + 1;
-                    byte bresult = (byte) result;
-                    edges_p_tablek[edge_p_index] = bresult;
-                    newStates++;
-                }
-                // Reset cube
-                c = new Cube2();
-            }
-        }
-        depth++;
-        totalStates += newStates;
-        long end = System.currentTimeMillis();
-        float duration = (end - start) / 1000F;
-        start = System.currentTimeMillis();
-        println((int)depth + "\t" + newStates + "\t" + totalStates + "\t" + duration + "s");
-    }
-    
-    // Write the information to a file here
-    writeBytesToFile(directory + "edges_pk.txt", edges_p_tablek);
-}
 
 void create_kg2_table() {
     // Eslice, ms-slice, corner perms
@@ -1086,140 +992,7 @@ void create_kg2_table() {
     // Write the information to a file here
     writeBytesToFile(directory + "/kg2_table.txt", kg2_table);
 }
-void create_corners_p_tablek()    {
-    int depth = 0, totalStates = 0, newStates = 1;
-    String[] moves = {"U", "U2", "U'", "L2", "F2", "R2", "B2", "D", "D2", "D'"};
-    for(int i = 0; i < corners_p_tablek.length; i++) {
-        corners_p_tablek[i] = -1;
-    }
-    // Fresh cube
-    Cube2 c = new Cube2();
 
-    // edge orientation index
-    int corner_p_index  = c.encode_corners_p();
-    corners_p_tablek[corner_p_index ] = 0;
-
-    long start = System.currentTimeMillis();
-    println("Generating complete pruning table \"corners_p_tablek\"\n");
-    println("Depth\tNew\tTotal\tTime\n0\t1\t1\tN/A");
-    println(corners_p_tablek.length);
-    while(newStates != 0)    {
-        // Reset new states
-        newStates = 0;
-        for(int j = 0; j < 40320; j++)  { // Corner p
-            if(corners_p_tablek[j] != depth)   continue;
-            // println("Found 1 ");
-            // print(j, index_to_comb.size() ,index_to_comb.get(j));
-            for(String move : moves)    {
-                // Convert index to new cube corner orientation sub state
-                c.decode_corners_p(j);
-                // Test move on new cube state
-                c.applyAlgorithm(move);
-
-                // The lexi index values corresponding to substate
-                corner_p_index = c.encode_corners_p();
-
-                // If pruning table has an invalid entry, replace with depth value
-                if(corners_p_tablek[corner_p_index] == -1) {
-                    int result = depth + 1;
-                    byte bresult = (byte) result;
-                    corners_p_tablek[corner_p_index] = bresult;
-                    newStates++;
-                }
-                // Reset cube
-                c = new Cube2();
-            }
-        }
-        depth++;
-        totalStates += newStates;
-        long end = System.currentTimeMillis();
-        float duration = (end - start) / 1000F;
-        start = System.currentTimeMillis();
-        println((int)depth + "\t" + newStates + "\t" + totalStates + "\t" + duration + "s");
-    }
-    // Write the information to a file here
-    writeBytesToFile(directory + "corners_p_tablek.txt", corners_p_tablek);
-}
-
-// END KOCIEMBA G1 TO G2
-// Won't work, array too big. Too large, java is limited to 2.1 billion, this requires 2.2 billion
-void create_K1_table()  {
-    // Eslice * EO * CO
-    es_eo_co_table = new byte[495*2048*2187];
-    int depth = 0, totalStates = 0, newStates = 1;
-    String[] moves = {"U", "U2", "U'", "L", "L2", "L'", "F2", "R", "R2", "R'", "B2", "D", "D2", "D'"};
-    for(int i = 0; i < es_eo_co_table.length; i++) {
-        es_eo_co_table[i] = -1;
-    }
-    // Fresh cube
-    Cube2 c = new Cube2();
-    // create_e_slice_table();
-    e_slice_tables(12, 4);
-    // e slice index
-    int eslice_index = comb_to_index[c.encode_eslice()];
-    // corner orientation index
-    int corner_o_index = c.encode_corners_o();
-    int eo_index = c.encode_edges_o();
-
-    // es_index * (2048*2187) + (co_index * 2048 + eo_index)
-    // k * (2048*2187) + (i*2048+j)
-    es_eo_co_table[eslice_index * (2048*2187)  + (corner_o_index * 2048 + eo_index)] = 0;
-
-    long start = System.currentTimeMillis();
-    println("Generating complete pruning table \"es_eo_co_table\"\n");
-    println("Depth\tNew\tTotal\tTime\n0\t1\t1\tN/A");
-    println(es_eo_co_table.length);
-    while(newStates != 0)    {
-        // Reset new states
-        newStates = 0;
-        for(int i = 0; i < 2187; i++)  { // Corners
-            for(int j = 0; j < 2048; j++)    { // Edges
-                for(int k = 0; k < 495; k++)    { // ES
-
-                    if(es_eo_co_table[k * (2048*2187) + (i*2048+j)] != depth)   continue;
-
-                    for(String move : moves)    {
-                        c.decode_corners_o(i);
-                        c.decode_edges_o(j);
-                        c.decode_eslice(index_to_comb.get(j));
-
-                        // Test move on new cube state
-                        c.applyAlgorithm(move);
-
-                        // The lexi index values corresponding to substate
-                        eslice_index = comb_to_index[c.encode_eslice()];
-                        corner_o_index = c.encode_corners_o();
-                        eo_index = c.encode_edges_o();
-
-                        int combined_index = eslice_index * (2048*2187)  + (corner_o_index * 2048 + eo_index);
-                        // If pruning table has an invalid entry, replace with depth value
-                        if(es_eo_co_table[combined_index] == -1) {
-                            int result = depth + 1;
-                            byte bresult = (byte) result;
-                            es_eo_co_table[combined_index] = bresult;
-                            newStates++;
-                        }
-                        // Reset cube
-                        c = new Cube2();
-                    }
-                }
-            }
-        }
-        depth++;
-        totalStates += newStates;
-        long end = System.currentTimeMillis();
-        float duration = (end - start) / 1000F;
-        start = System.currentTimeMillis();
-        println((int)depth + "\t" + newStates + "\t" + totalStates + "\t" + duration + "s");
-    }
-    try {
-        FileOutputStream stream = new FileOutputStream(directory + "es_eo_co_table.txt");
-        stream.write(es_eo_co_table);
-        println("Saved es_eo_co_table.txt");
-    } catch(Exception e) {
-        print(e);
-    }
-}
 
 // Thistle G2
 void create_corner_p_ms_table()   {
@@ -1233,7 +1006,6 @@ void create_corner_p_ms_table()   {
     }
     // Initialises comb to index and index to comb arrays to retrieve lexi indexes.
     create_ms_slice_table();
-    // create_corner_p_g3_table();
     create_half_turn_table();
     // Fresh cube
     Cube2 c = new Cube2();
@@ -1327,77 +1099,6 @@ void create_corner_p_ms_table()   {
     writeBytesToFile(directory + "corner_p_ms_table.txt", corner_p_ms_table);
 }
 
-// Thistle G3
-void create_double_turn_table() {
-    // Initialising the moveset
-    String[] moves = {"U2", "L2", "F2", "R2", "B2", "D2"};
-    // Initialising depth, total number of cube states and newly found states values.
-    int depth = 0, totalStates = 0, newStates = 1;
-    // Initialise blank complete cube
-    Cube2 c = new Cube2();
-    // Initialise the pruning table at a predetermined size according to: 96 * 6912 (Corner perms * even edge perms)
-    double_turn_table = new int[96*6912];
-
-    // Initialise all array index values to -1 acting a placeholders.
-    for(int i = 0; i < double_turn_table.length; i++)   {
-        double_turn_table[i] = -1;
-    }
-
-    // Store distance value 0 for the current complete cube state.
-    double_turn_table[c.encode_edges_p() * 96 + c.encode_corners_p()] = 0;
-
-    long start = System.currentTimeMillis();
-    println("Generating pruning table \"create_double_turn_table\"\n");
-    println("Depth\tNew\tTotal\tTime\n0\t1\t1\tN/A");
-
-    // While there are cube sub-states left to be discovered
-    while(newStates != 0)   {
-        // Reset new states found to 0
-        newStates = 0;
-        // For each possible set of corner permutations
-        for(int i = 0; i < 96; i++) {
-            // For each set of edge perms (bit confused where this num came from?) my guess is the number of perms for the m and s slice arrangements within their own slices?
-            for(int j = 0; j < 6912; j++)   {
-                // if the table at the specified index is NOT equal to the current depth we're searching, skip this loop.
-                if(double_turn_table[j * 96 + i] != depth)  continue;
-                // For each available move
-                for(String move : moves)    {
-                    // Converts cube corner permutations to the corresponding sub state according to the provided lexicographical index
-                    c.decode_corners_p(i);
-                    // Converts cube edge permutations to the corresponding sub state according to the provided lexicographical index
-                    c.decode_edges_p(j);
-
-                    c.applyAlgorithm(move);
-                    // Calculate the combined index of these substates.
-                    println(c.encode_edges_p()," * ", 96, " + ",c.encode_corners_p(), " = ", c.encode_edges_p() * 96 + c.encode_corners_p());
-                    int combined_index = c.encode_edges_p() * 96 + c.encode_corners_p();
-                    // If the pruning table does not have a valid distance value
-                    if(double_turn_table[combined_index] == -1) {
-                        // Initialise distance value as byte datatype for cheaper storage
-                        int result = depth + 1;
-                        byte bresult = (byte) result;
-                        // Store the distance value at the combined_index in the pruning table
-                        double_turn_table[combined_index] = bresult;
-                        // Iterate new states discovered by 1
-                        newStates++;
-                    }
-                    // Reset cube state
-                    c = new Cube2();
-                }
-            }
-        }
-        // Iterate depth for next stage of search
-        depth++;
-        // Append number of new states discovered to total states found
-        totalStates += newStates;
-        long end = System.currentTimeMillis();
-        float duration = (end - start) / 1000F;
-        start = System.currentTimeMillis();
-        // Print some stats for debugging and visualisation of numbers of pruning table generation...
-        println((int)depth + "\t" + newStates + "\t" + totalStates + "\t" + duration + "s");
-    }
-    // Intentions here would be to save the pruning table array to a file which can be read in to a byte array via other functions I've made.
-}
 
 // Primarily for kociemba's but can be used for thistlethwaite's
 void e_slice_tables(int n, int k)    {
@@ -1596,19 +1297,6 @@ boolean read_table_to_array(String pieceType) {
                 println("Pruning table doesn't exist... Must create one.");
             }
             break;
-        case "epk":
-            try{
-                File edges_pk_file = new File(directory + "edges_pk.txt");
-                tmp = readBytesToArray(edges_pk_file);
-                if (tmp.length == 0) {
-                    return false;
-                } else {
-                    edges_p_tablek = tmp;
-                }
-            } catch(Exception e)    {
-                println("Pruning table doesn't exist... Must create one.");
-            }
-            break;
         case "cop":
             try{
                 File corners_op_file = new File(directory + "corners_op.txt");
@@ -1617,19 +1305,6 @@ boolean read_table_to_array(String pieceType) {
                     return false;
                 } else {
                     corners_p_corners_o_table = tmp;
-                }
-            } catch(Exception e)    {
-                println("Pruning table doesn't exist... Must create one.");
-            }
-            break;
-        case "cok":
-            try{
-                File corners_op_filek = new File(directory + "corners_p_tablek.txt");
-                tmp = readBytesToArray(corners_op_filek);
-                if (tmp.length == 0) {
-                    return false;
-                } else {
-                    corners_p_tablek = tmp;
                 }
             } catch(Exception e)    {
                 println("Pruning table doesn't exist... Must create one.");

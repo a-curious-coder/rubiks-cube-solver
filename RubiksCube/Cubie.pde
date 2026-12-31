@@ -120,9 +120,6 @@ class Cubie {
       }
     }
   }
-  boolean mouseIsOver() {
-    return false;
-  }
   
   Cubie copy()  {
     Cubie copy = new Cubie();
@@ -273,12 +270,5 @@ class Cubie {
     return c.x == this.x && c.y == this.y && c.z == this.z && Arrays.equals(colours, c.colours);
   }
 
-  boolean sameColoursAs(final Object other) {
-    if(!(other instanceof Cubie)) {
-      return false;
-    }
-    Cubie c = (Cubie) other;
-    return Arrays.equals(colours, c.colours);
-  }
 
 }

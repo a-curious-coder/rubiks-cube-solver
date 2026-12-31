@@ -399,20 +399,6 @@ void returnSolution(String solution)   {
         return true;
     }
     
-    /**
-    * If corner and edge cubies are oriented correctly, return true; else false
-    * @param    tmp Cube being evaluated
-    * @return   if cubies aligned, return true;else false.
-    */
-    boolean cubiesAligned(Cube2 tmp) {
-        for (int i : tmp.corners_o)  {
-            if (i != 0) return false;
-        }
-        for (int i : tmp.edges_o)    {
-            if (i != 0)  return false;
-        }
-        return true;
-    }
     
     /**
     * Checks if the cube is solved using Cube2's solved() function
@@ -442,37 +428,7 @@ void returnSolution(String solution)   {
         }
     }
     
-    /**
-    * Given a byte value, this function decodes it to a colour.
-    * @param    i   Byte we're evaluating
-    * @return   char    The colour char the byte is representing
-    */
-    char decodeByte(byte i) {
-        char col = 'O';
-        if (i == 1)  col = 'R';
-        if (i == 2)  col = 'Y';
-        if (i == 3)  col = 'W';
-        if (i == 4)  col = 'G';
-        if (i == 5)  col = 'B';
-        return col;
-    }
     
-    /**
-    * Converts byte to colour's string
-    * @param     a  byte we're evaluating
-    * @return   String  colour in string format.
-    */
-    String byteToColour(byte a) {
-        String colour = "black";
-        if (a == 0) colour = "orange";
-        if (a == 1) colour = "red";
-        if (a == 2) colour = "yellow";
-        if (a == 3) colour = "white";
-        if (a == 4) colour = "green";
-        if (a == 5) colour = "blue";
-        
-        return colour;
-    }
     
     /**
     * If colour array contains colour c

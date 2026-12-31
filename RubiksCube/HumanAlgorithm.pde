@@ -702,7 +702,6 @@ class HumanAlgorithm {
     completedCorners = 0;
     completedEdges = 0;
     stage = 0;
-    hSolve = false;
     // moveCounter = 0;
     sequence.clear();
   }

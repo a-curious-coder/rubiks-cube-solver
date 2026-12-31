@@ -15,12 +15,10 @@ class Cube {
 	ArrayList<ArrayList<Cubie>> cubieLists;
 	// Solver objects
 	HumanAlgorithm hAlgorithm;
-	LocalSearch lsAlgorithm;
 	SmallDFS smallDFSSolver;
 	Korfs ksolve;
 	Kociemba kociembaSolver;
 	Thistlethwaite thistlethwaite;
-	Reduction reduce;
 	
 	Cube() {
 		dimensions = dim;
@@ -47,7 +45,6 @@ class Cube {
 			}
 		}
 		hAlgorithm = new HumanAlgorithm(this);
-		lsAlgorithm = new LocalSearch(this);
 
 	}
 
@@ -199,10 +196,6 @@ class Cube {
 		}
 	}
 
-	void lturn()	{
-		// R Turn
-		turn('X', axis, -1);
-	}
 
 	/**
 	* Turns the entire cube along the specified axis
@@ -422,37 +415,6 @@ class Cube {
 		if(strict)	return m.currentAxis == n.currentAxis;
 		return m.currentAxis == n.currentAxis && m.index == n.index;
 	}
-	/**
-	* Scrambles the cube with my specified combination of moves
-	* Used for debugging as I know the end result of the moves
-	*/
-	void hardcodedScrambleCube()  {
-		println("[*]  Hardcoded scramble");
-		scramble = true;
-		sequence.clear();
-		moves = "";
-		fMoves.clear();
-		moveCounter = 0;
-		Move copy = new Move();
-		
-		String[] hardMoves = {"F2", "L2", "F2", "B2", "D2", "L2", "R2", "F2", "L2", "D2", "U2", "R2", "U2", "L2", "R2", "F2", "R2", "U2", "F2", "R2", "U2", "R2", "U2", "R2", "U2", "F2", "L2", "U2", "B2", "L2"};
-		// Superflip
-		// String[] hardMoves = {"U","R2","F","B","R","B2","R","U2","L","B2","R","U'","D'","R2","F","R'","L","B2","U2","F2"};
-		numberOfMoves = hardMoves.length;
-	
-		for (String m : hardMoves) {
-			boolean found = false;
-			for (Move move : allMoves)  {
-				if (found) continue;
-				if (move.toString().equals(m))  {
-					found = true;
-					sequence.add(move);
-				}
-			}
-			fMoves.add(m);
-		}
-		formatMoves();
-	}
 	
 	/** 
 	* Tests all possible moves along specified axis regardless of cube size
@@ -579,28 +541,6 @@ class Cube {
 		sequence.add(m);
 	}
 	
-	// Reverses all moves made by the scramble function - illusion of solve
-	void rScrambleCube() {
-		moveCounter = 0;
-		ArrayList<Move> reverseSequence = new ArrayList<Move>();
-		if (sequence.size() == 0) return;
-		for (Move m : sequence) {
-			reverseSequence.add(m);
-		}
-		sequence.clear();
-		
-		for (int i = reverseSequence.size() - 1; i >= 0; i--) {
-			Move m = reverseSequence.get(i);
-			if (m.dir != 2)  m.reverse();
-			if (dim <= 3)  fMoves.add(m.toString());
-			sequence.add(m);
-		}
-		
-		if (moves != "")
-			print(numberOfMoves + " moves were taken to unscramble the cube " + "\n" + moves);
-		else
-			print("Solving cube...");
-	}
 	
 	/**
 	* Generates a list of cubies from specified index in axis

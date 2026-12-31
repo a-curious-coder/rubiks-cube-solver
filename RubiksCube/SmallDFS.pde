@@ -291,7 +291,6 @@ class SmallDFS  {
                         }
                         counter++;
                     }
-                    // printPermutations();
                 }
                 // Initialises orientation values from cubies on cube
                 void iOrientations()  {
@@ -455,18 +454,6 @@ class SmallDFS  {
                                 continue;
                             }
                         }
-                    }
-                }
-                // Print orientation values from cubies on cube
-                void printOrientations()    {
-                    for (int i = 0; i < 7; i++)  {
-                        print(o[i] + " ");
-                    }
-                }
-                // Print permutation values from cubies on cube
-                void printPermutations()    {
-                    for (int i = 0; i < 7; i++)  {
-                        print(p[i] + " ");
                     }
                 }
                 /**

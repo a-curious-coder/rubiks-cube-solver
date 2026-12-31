@@ -357,60 +357,6 @@ class Cube2 {
         return result;
     }
     
-    void visualiseCube()    {
-        // char[] facelets = new char[dim*dim*6];
-        // int ctr = 0;
-        // // U, F, L, B, R, D
-        // for(int i = 0; i < corners_p.length; i++)  {
-        //     // Corner o and p arrays are same size and relate to eachother
-        //     int corner_p = corners_p[i];
-        //     int corner_o = corners_o[i];
-            
-        //     switch(corner_p)   {
-        //         case 1: // Yellow, Red, Green
-        //             facelets[ctr] = 'Y';
-        //             if(corner_o == 1)
-        //                 facelets[ctr] = 'R';
-        //             else if (corner_o == 2)
-        //                 facelets[ctr] = 'G';
-        //             break;
-        //         case 2: // Yellow, Red, Blue
-        //             facelets[ctr] = 'Y';
-        //             if(corner_o == 1)
-
-        //             else if(corner_o == 2)
-
-        //             break;
-        //         case 3: // Yellow, Orange, Blue
-        //             facelets[ctr] = 'Y';
-        //             if(corner_o == 1)
-
-        //             else if(corner_o == 2)
-
-        //             break;
-        //         case 4: // Yellow, Orange, Green
-        //             facelets[ctr] = 'Y';
-        //             if(corner_o == 1)
-
-        //             else if(corner_o == 2)
-
-        //             break;
-        //         case 5: // White, Red, Blue
-
-        //             break;
-        //         case 6: // White, Red, Green
-
-        //             break;
-        //         case 7: // White, Orange, Green
-
-        //             break;
-        //         case 8: // White, Orange, Blue
-
-        //             break;
-        //     }
-        //     ctr++;
-        // }
-    }
     /**
     * If colour array contains colour c
     * @param array  Array of colours
@@ -767,10 +713,10 @@ class Cube2 {
     }
 
     /**
-    * Tests a specified algorithm on this FastCube object. Computationally cheaper to test on this than Cube object.
+    * Tests a specified algorithm on this Cube2 object. Computationally cheaper to test on this than Cube object.
     * 
     * @param    algorithm   The algorithm we're testing on this object
-    * @return   this        The FastCube in its new state after applying the algorithm
+    * @return   this        The Cube2 in its new state after applying the algorithm
     */
     Cube2 applyAlgorithm(String algorithm)   {
         // Goes through each char of the algorithm string
@@ -963,40 +909,7 @@ class Cube2 {
     //encode state to index
     //decode index to state
 
-    // Creates binary value representing tetrad
-    int encode_tetrad()   {
-        // 8 corners - 1, 3, 5, 7 and 2, 4, 6, 8
-        String binaryRepresentation = "";
-        for(int i = 0; i < corners_p.length; i++)    {
-            if(i == 1 || i == 3 || i == 5 || i == 7)  {
-                binaryRepresentation += "1";
-            } else {
-                binaryRepresentation += "0";
-            }
-        }
-        // println(binaryRepresentation);
-        return Integer.parseInt(binaryRepresentation, 2);
-    }
 
-    void decode_tetrad(int t)  {
-        String binary = Integer.toBinaryString(t);
-        String zeroes = "";
-        for(int i = 0; i <= 8-binary.length()-1; i++)
-            zeroes  += "0";
-        
-        binary = zeroes + binary;
-        // Tetrad 1, 3, 5, 7
-        // Tetrad 2, 4, 6, 8
-        // Repeating corners - no checks
-        for(int i = 0; i < binary.length(); i++)    {
-        // for(int i = binary.length()-1; i >= 0; i--) {
-            if(binary.charAt(i) == '0') {
-                corners_p[i] = 1;
-            } else {
-                corners_p[i] = 2;
-            }
-        }
-    }
 
 
     // Returns lexicographical index
@@ -1094,13 +1007,6 @@ class Cube2 {
         // println();
     }
 
-    void encode_eslice_perms()  {
-        // Index from 0 to 23
-        // For e-slice edges 1, 3, 9, 11
-        String es_combo = edges_p[0] + "" + edges_p[2] + "" + edges_p[8] + "" + edges_p[10] + "";
-        
-        //println(es_combo);
-    }
 
     int encode_corners_p(){
         int t = 0;
@@ -1193,27 +1099,7 @@ class Cube2 {
         decode_corners_o(t);
     }
 
-    void set_corners_p(int[] v){
-        for(int i=0; i<8; i++){
-            corners_p[i] = v[i];
-        }
-    }
     
-    void set_corners_o(int[] v){
-        for(int i=0; i<8; i++){
-            corners_o[i] = v[i];
-        }
-    }
     
-    void set_edges_p(int[] v){
-        for(int i=0; i<12; i++){
-            edges_p[i] = v[i];
-        }
-    }
     
-    void set_edges_o(int[] v){
-        for(int i=0; i<12; i++){
-            edges_o[i] = v[i];
-        }
-    }
 }

@@ -1,7 +1,6 @@
 import peasy.*;
 import controlP5.*;
 import processing.opengl.*;
-import processing.sound.*;
 
 import java.io.BufferedWriter;
 import java.io.FileWriter;
@@ -14,7 +13,6 @@ import controlP5.BitFont;
 PeasyCam cam;
 ControlP5 cp5;
 int currentScreen;
-SoundFile soundFile;
 
 CheckBox checkbox;
 Textfield enterMoves;
@@ -43,10 +41,6 @@ String enteredMoves = "";
 PFont pfont;
 
 char keyPress = 'a';
-float pSmallestScore;
-float percentTilNextMove;
-boolean colouring;
-boolean smallIsSolved;
 boolean reverse;
 boolean counterReset;
 boolean choosing;
@@ -57,8 +51,6 @@ boolean refreshText;
 boolean loadedPruningTables;
 boolean checklistOpen;
 
-int lAxis;
-int layers;
 // Testing algorithm for csv data variables
 String headers = "method,scramble,solve,time,memconsum";
 
@@ -101,16 +93,11 @@ boolean thistlethwaiteRunning;
 boolean kociembaRunning;
 
 boolean thistlethwaiteSolving;
-boolean hSolve;
-boolean lsSolve;
-boolean smallSolver;
-boolean hud;
 boolean display2D;
 boolean threadRunning;
 boolean testing;
 boolean debugMode;
 
-ArrayList<MoveO> MoveOs = new ArrayList(); // for reduction method
 ArrayList<Cubie> corners;
 ArrayList<Cubie> edges;
 ArrayList<Cubie> centers;
@@ -191,7 +178,6 @@ void init()	{
 	thistlethwaiteRunning = false;
 	kociembaRunning = false;
 	thistlethwaiteSolving = false;
-	colouring = false;
 	clickedOnce = false;
 	solving = false;
 	refreshText = false;
@@ -203,22 +189,12 @@ void init()	{
 	axis = dim % 2 == 0 ? floor(dim / 2) - 0.5 : floor(dim / 2);
 	middle = (axis) + (-axis);
 	scramble = false;
-	hSolve = false;
-	lsSolve = false;
-	smallIsSolved = false;
 	reverse = false;
 	paused = false;
 	counterReset = false;
 	choosing = false;
-	hud = true;
 	display2D = false;
 	loadedPruningTables = false;
-	try{
-		soundFile = new SoundFile(this, directory + "\\sample.mp3");
-	} catch(Exception e)	{
-		println("Tried loading sound file: sample.mp3 but couldn't find file.\n It's not an essential part of the program, just used it for debugging purposes to let me know when certain operations were finished");
-	}
-
 	// Region: Cubie Arrays for 2D View
 		corners = new ArrayList<Cubie>();
 		edges = new ArrayList<Cubie>();
@@ -231,7 +207,6 @@ void init()	{
 	// End Region: Arrays for moves
 	// Region: Cube objects
 		cube = new Cube();		// Graphical Cube object to apply solutions to.
-		// fCube = new FastCube();	// Cube object that's supposed to be faster when searching for a solution.
 		// completeCube = new Cube(); // Solved cube for reference point
 	// End Region: Cube objects
 	// smooth(8);
@@ -291,25 +266,6 @@ void theCube()	{
 				cube.hAlgorithm.solve();
 			}
 		}
-		// if (hSolve) {
-		// 	if (turns.length() == 0 && !cube.animating)  {
-		// 		if (counterReset)  {
-		// 			moveCounter = 0;
-		// 			counterReset = false;
-		// 		}
-		// 		cube.hAlgorithm.solve();
-		// 	}
-		// }
-		// If we want to solve with search algorithm...
-		if (lsSolve) {
-			if (turns.length() == 0 && !cube.animating)  {
-				if (counterReset)  {
-					moveCounter = 0;
-					counterReset = false;
-				}
-				cube.lsAlgorithm.solve();
-			}
-		}
 		cube.update();
 	}
 	scale(50);
@@ -365,7 +321,7 @@ void smallgui()	{
 			text("Paused", x, y);
 		}
 		y = height-20;
-		text("Hit \'x\' to show all controls", x, y);
+		text("Hit \'h\' to show all controls", x, y);
 	cam.endHUD();
 
 	hint(ENABLE_DEPTH_TEST);
@@ -752,19 +708,8 @@ void controlEvent(ControlEvent theEvent) {
 	}
 }
 
-void startSearchAlgorithm()	{
-	cube.lsAlgorithm.solve();
-	return;
-}
 
-void threadKorfs()	{
-	cube.ksolve.solve();
-}
 
-void solveSmallCube()	{
-	cube.smallDFSSolver.solve();
-	return;
-}
 
 // Info dialogue window
 void aboutWindow()	{
@@ -795,6 +740,8 @@ String controls()	{
 	controls += "Solves cube using Thistlethwaite's Algorithm\t4\n";
 	controls += "Increase speed of turning animations on Rubik's Cube\t+\n";
 	controls += "Reduce speed of turning animations on Rubik's Cube\t-\n";
+	controls += "Solves cube using Kociemba's Algorithm\t5\n";
+	controls += "Hide or show the controls\th\n";
 	controls += "\nR, L, U, D, F, B - These rotate their respective faces clockwise (Hold shift for anti-clockwise rotation)";
 	controls += "\nX, Y, Z - Rotate the entire cube along the specified axis (Hold shift for anti-clockwise rotation)";
 	return controls;
@@ -1016,134 +963,6 @@ void generateScrambles(int nScrambles, int lengthScrambles)	{
     }
 }
 
-// Checks for valid quantities of each colour of the cube - E.g. 3x3x3 cube would have 9 of each colour. No more, no less.
-boolean verifyCube() {
-	boolean cubeValid = true;
-	// Quantity of each colour on the cube. 
-	int nColours = dim * dim;
-	color[] cubeColours = new color[6 * dim * dim * dim];
-	color[] colours = {
-		color(255, 140, 0),
-  		color(255, 0, 0),
-		color(255),
-		color(255, 255, 0),
-		color(0, 255, 0),
-		color(0, 0, 255)
-	};
-	String[] colourNames = cube.getEachColourName();
-	float[] index = { - this.axis, this.axis};
-
-	float[][] colCombos = { {4,2} , {4,0} , {4,3} , {4,1} ,
-							{1,2} , {2,0} , {3,1} , {3,0} ,
-							{5,2} , {5,0} , {5,3} , {5,1} };
-	int thisEdge = 0;
-	boolean cubieFace1 = true;
-	boolean cubieFace2 = true;
-	color cubieFace1Colour = color(0);
-	color cubieFace2Colour = color(0);
-	boolean invalidEdge = true;
-
-	// STEP 1: Collect the colours of every single cubie from the cube
-	int counter = 0;
-	// For every cubie in cube
-	for (int j = 0; j < cube.len; j++) {
-		// For every face on cubie (Only ever 6 faces)
-		for (int i = 0; i < 6; i++) {
-			// Store every colour of every cubie to colours array
-			cubeColours[counter] = cube.getCubie(j).colours[i];
-			counter++;
-		}
-	}
-
-	// STEP 2: Check if the centers have valid colours in the correct quantities, definitely a concern for larger cubes.
-	// Checks centers
-	boolean colFound = false;
-	color[] centerColours = new color[6 * (dim-2) * (dim-2)];
-	int centerCounter = 0;
-	for (Cubie c : centers)  {
-		colFound = false;
-		// For RGBWYB
-		// For every colour on this center cubie
-		for (color centerColour : c.colours)  {
-			// If the colour is black OR colour has been found, skip this loop.
-			if(centerColour == color(0) || colFound) continue;
-			for(color eachColour : colours)	{
-				if (centerColour == eachColour)  {
-					centerColours[centerCounter] = centerColour;
-					centerCounter++;
-					colFound = true;
-				}
-			}
-		}
-		// If no center colour found...
-		if(!colFound)	cubeValid = false;
-	}
-	// If center colour is repeated...
-	for(int i = 0; i < centerColours.length-1; i++)	{
-		if(!cubeValid) continue;
-		for(int j = 0; j < centerColours.length; j++)	{
-			if(i == j)	continue;
-			if(centerColours[i] == centerColours[j])	{
-				cubeValid = false;
-				println("Sort out your centers.");
-			}
-		}
-	}
-	if(!cubeValid) return cubeValid;
-	// Check if edges are valid
-	for (Cubie c : edges)  {		
-		if (c.y == -this.axis && c.z == this.axis) thisEdge = 0;
-		if (c.x == this.axis && c.z == this.axis)  thisEdge = 1;
-		if (c.y == this.axis && c.z == this.axis)  thisEdge = 2;
-		if (c.x == -this.axis && c.z == this.axis) thisEdge = 3;
-		
-		if (c.y == -this.axis && c.x == -this.axis)thisEdge = 4;
-		if (c.y == -this.axis && c.x == this.axis) thisEdge = 5;
-		if (c.y == this.axis && c.x == -this.axis) thisEdge = 6;
-		if (c.y == this.axis && c.x == this.axis)  thisEdge = 7;
-		
-		if (c.y == -this.axis && c.z == -this.axis)thisEdge = 8;
-		if (c.x == this.axis && c.z == -this.axis) thisEdge = 9;
-		if (c.y == this.axis && c.z == -this.axis) thisEdge = 10;
-		if (c.x == -this.axis && c.z == -this.axis)thisEdge = 11;
-		// For every edge
-		// TODO: Get it to check which faces of each edge are visible then check those faces of the edge for colours. 
-		// If colours are anything but red, orange, blue, green, white or yellow -> it's shit.
-		cubieFace1 = false;
-		cubieFace2 = false;
-		// if(c.colours[(int)colCombos[thisEdge][0]] == color(0) || c.colours[(int)colCombos[thisEdge][1]] == color(0))  continue;
-		
-		// For every colour that can be on a cubie
-		for (color cCol : colours)  {
-			if (c.colours[(int)colCombos[thisEdge][0]] == cCol) {
-				cubieFace1Colour = c.colours[(int)colCombos[thisEdge][0]];
-				cubieFace1 = true;
-			}
-			if (c.colours[(int)colCombos[thisEdge][1]] == cCol)  {
-				cubieFace2Colour = c.colours[(int)colCombos[thisEdge][1]];
-				cubieFace2 = true;
-			}
-			// Checks if valid colours have been found for the edge pieces
-		}
-		if (cubieFace1 && cubieFace2)	{	
-			invalidEdge = false;
-		}	else if (cubieFace1Colour == color(0) || cubieFace2Colour == color(0))	{
-			invalidEdge = true;
-		}
-		// if cubieface1 and 2 have colours and they're the same
-		if ((cubieFace1 && cubieFace2) && (cubieFace1Colour == cubieFace2Colour))  {
-			invalidEdge = true;
-			println("Apparently " + colToString(cubieFace1Colour) + " is the same as "  + colToString(cubieFace2Colour));
-		}
-		if (invalidEdge) {
-			cubeValid = false;
-			println("This cubie edge shouldn't exist");
-			println("Edge " + edges.indexOf(c) + "\nDetails : " + c.details());
-		}
-	}
-
-	return cubeValid;
-	}
 // Formats and appends moves from the fMoves arraylist to a string called 'moves'
 void formatMoves()  {
 	int ctr = 1; 
@@ -1160,14 +979,6 @@ void formatMoves()  {
 		}
 	}
 	fMoves.clear();
-}
-// Prints the debug information for each and every move for any sized cube.// 
-void debugMoves() {
-	println("Generating Moves...");
-	for (Move m : allMoves)  {
-		println("Move : " + m.toString() + "\t" + m.currentAxis + "  " + m.index + "  " + m.dir);
-	}
-	println("Number of moves : " + allMoves.size());
 }
 
 // Called in draw, this updates the positions of every cubie within the cube to their respective lists.
@@ -1651,7 +1462,6 @@ void applyAlgorithm()	{
 		tests += 1;
 		moveCounter = 0;
     }
-	soundFile.play();
 	testing = false;
 }
 // Testing Performance Data Functions
@@ -1749,24 +1559,7 @@ void pocketCubeGodAlgorithm()	{
 	cube.smallDFSSolver.solve();
 }
 
-void lsSolve()	{
-	cube.lsAlgorithm.solve();
-}
 
-/**
-* Returns factorial result starting from num
-* @param	num	number factorial starts at.
-* @return	result 	factorial result
-*/
-long fact(int num) {
-		long result = 1;
-		
-		for (int factor = 2; factor <= num; factor++) {
-			result *= factor;
-		}
-		
-		return result;
-	}
 
 void msgBox(String msg, String title){
   	// Messages
@@ -1795,17 +1588,4 @@ void stringToFile(String destination,  String s)	{
 	} catch(Exception e) {
 		print(e);
 	}
-}
-void pixBox(String title)	{
-	String dir = "/Users/callummclennan/Desktop/Sync-Folder/rubiks-cube-solver/RubiksCube/";
-	try{
-		java.awt.image.BufferedImage image = javax.imageio.ImageIO.read(new File(dir+"controls.png"));
-		javax.swing.JLabel picLabel = new javax.swing.JLabel(new javax.swing.ImageIcon(image));
-		javax.swing.JOptionPane.showMessageDialog(null, picLabel, title, javax.swing.JOptionPane.PLAIN_MESSAGE, null);
-	} catch(Exception e)	{
-		println("Didny work");
-	}
-}
-void pixWindow()	{
-	pixBox("Rubik's Cube Solver Controls");
 }

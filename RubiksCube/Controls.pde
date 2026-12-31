@@ -39,11 +39,7 @@ void keyPressed() {
       break;
     case 'a':
       // thread("aboutWindow");
-      // thread("pixWindow");
-      // soundFile.play();
       generateScrambles(50, 100);
-      // Cube2 cube2 = new Cube2();
-      // cube2.encode_eslice_perms();
       break;
     case 't': // Solves various cubes x amount of times using specified method.
         // generateScrambles(50, 50);
@@ -51,30 +47,15 @@ void keyPressed() {
         // thread("nodesPerSecond");
         thread("applyAlgorithm");
       break;
-    case 'c':
-      // Cube2 tmp = new Cube2(cube);
-      if(!testing)  {
-        testing = true;
-        thread("testHumanAlgorithmSolver");
-      }
-      break;
-    case 'h':
-      hud = !hud;
-      // thread("controlsWindow");
-      break;
     case 's':
       if(bigTroll()) break;
-      // cube.hardcodedScrambleCube();
       Cube2 ha = new Cube2(cube);
       ha.imageState();
       // cube.applyAlgorithm(cube.generateScramble(10000));
       break;
-    case 'x':
+    case 'h':
       currentScreen++;
       if (currentScreen > 1) { currentScreen = 0; }
-      break;
-    case ']':
-      lsSolve = !lsSolve;
       break;
     case '0':
       break;
@@ -152,15 +133,6 @@ void keyPressed() {
   }
 }
 
-char decodeByte(byte i) {
-        char col = 'O';
-        if(i == 1)  col = 'R';
-        if(i == 2)  col = 'Y';
-        if(i == 3)  col = 'W';
-        if(i == 4)  col = 'G';
-        if(i == 5)  col = 'B';
-        return col;
-    }
 
 // R L on X
 // U D on Y
