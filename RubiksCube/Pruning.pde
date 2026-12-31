@@ -5,9 +5,9 @@ import java.nio.ByteOrder;
 import java.lang.Object;
 import java.util.HashMap;
 
-// Korf's Pruning Tables
-byte[] corners_p_corners_o_table = new byte[88179840];
-byte[] edges_p_table = new byte[479001600];
+// Korf's Pruning Tables - 570MB together, so they only exist once they are loaded
+byte[] corners_p_corners_o_table;
+byte[] edges_p_table;
 byte[] edges_o_table = new byte[2048];
 // Thistlethwaite tables
 int[] eslice_table = new int[495];
@@ -81,7 +81,7 @@ void loadPruningTables() {
     }
 
     if(checkbox.getItem(1).getState())    {
-        if(edges_p_table[1] == 0)    { 
+        if(edges_p_table == null)    { 
             if (read_table_to_array("ep"))    {
                 gPrint("Loaded edges_p.txt");
             } else  {
@@ -90,9 +90,9 @@ void loadPruningTables() {
             }
         }
     } else {
-        if(edges_p_table[1] != 0)    {
+        if(edges_p_table != null)    {
             gPrint("Unloading edges_p pruning table.");
-            Arrays.fill(edges_p_table, (byte) 0);
+            edges_p_table = null;
         }
     }
 
@@ -113,7 +113,7 @@ void loadPruningTables() {
     }
     
     if(checkbox.getItem(3).getState())    {
-        if(corners_p_corners_o_table[1] == 0)    { 
+        if(corners_p_corners_o_table == null)    { 
             if (read_table_to_array("cop")) {
                 gPrint("Loaded corners_op.txt");
             } else {
@@ -122,9 +122,9 @@ void loadPruningTables() {
             }
         }
     } else {
-        if(corners_p_corners_o_table[1] != 0)    { 
+        if(corners_p_corners_o_table != null)    { 
             gPrint("Unloading corners_p_corners_o_table pruning table.");
-            Arrays.fill(corners_p_corners_o_table, (byte) 0);
+            corners_p_corners_o_table = null;
         }
     }
     
@@ -242,6 +242,7 @@ void create_corners_op_table()   {
     String[] movechars = {"U", "L", "F", "R", "B", "D"};
     
     println("Initialising corners p and corners o tables");
+    corners_p_corners_o_table = new byte[88179840];
     for (int i = 0; i < corners_p_corners_o_table.length; i++)  {
         corners_p_corners_o_table[i] = - 1;
     }
@@ -295,6 +296,7 @@ void create_edges_p_table() {
     int depth = 0, h = 0;
     
     // Initialise all array variables
+    edges_p_table = new byte[479001600];
     for (int i = 0; i < edges_p_table.length; i++)
         edges_p_table[i] = - 1;
     
@@ -1123,8 +1125,8 @@ int bitcount(int state)    {
 * @return   boolean Boolean determining...
 */
 boolean prune(Cube2 c, int depth)   {
-    if (edges_p_table[c.encode_edges_p()] > depth) return true;
-    if (corners_p_corners_o_table[c.encode_corners_p_corners_o()] > depth) return true;
+    if (edges_p_table != null && edges_p_table[c.encode_edges_p()] > depth) return true;
+    if (corners_p_corners_o_table != null && corners_p_corners_o_table[c.encode_corners_p_corners_o()] > depth) return true;
     if (edges_o_table[c.encode_edges_o()] > depth) return true;
     return false;
 }

@@ -37,12 +37,12 @@ class Korfs {
         int slackCounter = 1;
 
         // Region: Check cube for invalid cubies
-            if(edges_p_table[cube.encode_edges_p()] == -1){
+            if(edges_p_table != null && edges_p_table[cube.encode_edges_p()] == -1){
                 println("Found unsolvable piece set: edges_p\n");
                 return;
             }
 
-            if(corners_p_corners_o_table[cube.encode_corners_p_corners_o()] == -1){
+            if(corners_p_corners_o_table != null && corners_p_corners_o_table[cube.encode_corners_p_corners_o()] == -1){
                 println("Found unsolvable combination of piece sets: corners_p, corners_o\n");
                 return;
             }
