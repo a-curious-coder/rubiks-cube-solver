@@ -15,6 +15,7 @@ class Kociemba{
         g2 = false;
         g1Algorithm = "";
         g2Algorithm = "";
+        solution = "";
     }
 
     // Need pruning table. Two phases.
