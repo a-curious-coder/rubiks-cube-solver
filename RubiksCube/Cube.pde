@@ -502,13 +502,11 @@ class Cube {
 			// Call a turn on the cube according to the move we have here.
 			switch(move) {
 				case 'L':
-					// this.turn('X', axis, dir);
-					m = new Move('X', axis, dir);
+					m = new Move('X', -axis, dir);
 					sequence.add(m);
 					break;
 				case 'R':
-					// this.turn('X', - axis, dir);
-					m = new Move('X', - axis, dir);
+					m = new Move('X', axis, dir);
 					sequence.add(m);
 					break;
 				case 'U':
@@ -517,8 +515,7 @@ class Cube {
 					sequence.add(m);
 					break;
 				case 'D':
-					// this.turn('Y', axis, -dir);
-					m = new Move('Y', axis, -dir);
+					m = new Move('Y', axis, dir);
 					sequence.add(m);
 					break;
 				case 'F':
