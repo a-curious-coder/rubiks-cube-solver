@@ -35,25 +35,15 @@ byte[] kg2_table = new byte[1];
 
 
 String directory = System.getProperty("user.dir");
+String tableDirectory;
 
 // Load the pruning tables to the corresponding byte arrays
 void loadPruningTables() {
-    println(System.getProperty("user.dir"));
-    String path = "\\pruningtables\\";
-    File dir = new File(path);
-    if(!dir.exists())   {
-        if(dir.mkdir())   {
-            println("Directory \"" + path + "\" created successfully.");
-        } else {
-            println("Directory \"" + path + "\" NOT created successfully.");
-        }
-    } else {
-        println("Pruning table folder: \"" + path + "\" already exists");
-    }
-    println(directory);
-    String oldDir = directory;
-    directory += path;
-    println(directory);
+    tableDirectory = sketchPath("pruningtables") + File.separator;
+    new File(tableDirectory).mkdir();
+    // The index lists are not saved to disk, and every table lookup needs them.
+    e_slice_tables(12, 4);
+    ms_slice_tables(8, 4);
     // Load file for each edge/corner permutation/orientation
     // If file is empty, create appropriate table and save to file
     // If file has contents, store them to appropriate array
@@ -256,8 +246,6 @@ void loadPruningTables() {
     if(count == 0)  {
         checkbox.deactivateAll();
     }
-
-    directory = oldDir;
 }
 
 // Creates the appropraite pruning tables and stores contents to the appropriate files
@@ -304,7 +292,7 @@ void create_corners_op_table()   {
         start = System.currentTimeMillis();
         println((int)depth + "\t" + newPositions + "\t" + totalPositions + "\t" + duration + "s");
     }
-    writeBytesToFile(directory + "corners_op.txt", corners_p_corners_o_table);
+    writeBytesToFile(tableDirectory + "corners_op.txt", corners_p_corners_o_table);
 }
 
 void create_edges_p_table() {
@@ -361,7 +349,7 @@ void create_edges_p_table() {
         println((int)depth + "\t" + newPositions + "\t" + totalPositions + "\t" + duration + "s");
     }
     try {
-        FileOutputStream stream = new FileOutputStream(directory + "edges_p.txt");
+        FileOutputStream stream = new FileOutputStream(tableDirectory + "edges_p.txt");
         stream.write(edges_p_table);
         gPrint("Saved edges_p.txt");
     } catch(Exception e) {
@@ -415,7 +403,7 @@ void create_edges_o_table()  {
     }
     
     // Write the information to a file here
-    writeBytesToFile(directory + "edges_o.txt", edges_o_table);
+    writeBytesToFile(tableDirectory + "edges_o.txt", edges_o_table);
 }
 
 void create_corners_o_table()   {
@@ -462,7 +450,7 @@ void create_corners_o_table()   {
         println((int)depth + "\t" + newPositions + "\t" + totalPositions + "\t" + duration + "s");
     }
 
-    writeBytesToFile(directory + "corners_o.txt", corners_o_table);
+    writeBytesToFile(tableDirectory + "corners_o.txt", corners_o_table);
 }
 
 void create_e_slice_table()  {
@@ -688,7 +676,7 @@ void create_es_eo_table()   {
         println((int)depth + "\t" + newStates + "\t" + totalStates + "\t" + duration + "s");
     }
     try {
-        FileOutputStream stream = new FileOutputStream(directory + "es_eo_table.txt");
+        FileOutputStream stream = new FileOutputStream(tableDirectory + "es_eo_table.txt");
         stream.write(es_eo_table);
         println("Saved es_eo_table.txt");
     } catch(Exception e) {
@@ -760,7 +748,7 @@ void create_eo_co_table()   {
         println((int)depth + "\t" + newStates + "\t" + totalStates + "\t" + duration + "s");
     }
     try {
-        FileOutputStream stream = new FileOutputStream(directory + "eo_co_table.txt");
+        FileOutputStream stream = new FileOutputStream(tableDirectory + "eo_co_table.txt");
         stream.write(eo_co_table);
         println("Saved eo_co_table.txt");
     } catch(Exception e) {
@@ -831,7 +819,7 @@ void create_es_co_table()   {
         println((int)depth + "\t" + newStates + "\t" + totalStates + "\t" + duration + "s");
     }
     try {
-        FileOutputStream stream = new FileOutputStream(directory + "es_co_table.txt");
+        FileOutputStream stream = new FileOutputStream(tableDirectory + "es_co_table.txt");
         stream.write(es_co_table);
         println("Saved es_co_table.txt");
     } catch(Exception e) {
@@ -904,7 +892,7 @@ void create_es_co_tablek()   {
         println((int)depth + "\t" + newStates + "\t" + totalStates + "\t" + duration + "s");
     }
     try {
-        FileOutputStream stream = new FileOutputStream(directory + "es_co_tablek.txt");
+        FileOutputStream stream = new FileOutputStream(tableDirectory + "es_co_tablek.txt");
         stream.write(es_co_tablek);
         println("Saved es_co_tablek.txt");
     } catch(Exception e) {
@@ -990,7 +978,7 @@ void create_kg2_table() {
     }
     
     // Write the information to a file here
-    writeBytesToFile(directory + "/kg2_table.txt", kg2_table);
+    writeBytesToFile(tableDirectory + "kg2_table.txt", kg2_table);
 }
 
 
@@ -1096,7 +1084,7 @@ void create_corner_p_ms_table()   {
         start = System.currentTimeMillis();
         println((int)depth + "\t" + newStates + "\t" + totalStates + "\t" + duration + "s");
     }
-    writeBytesToFile(directory + "corner_p_ms_table.txt", corner_p_ms_table);
+    writeBytesToFile(tableDirectory + "corner_p_ms_table.txt", corner_p_ms_table);
 }
 
 
@@ -1249,7 +1237,7 @@ boolean read_table_to_array(String pieceType) {
     switch(pieceType)  {
         case "kg2":
             try{
-                File file = new File(directory + "kg2_table.txt");
+                File file = new File(tableDirectory + "kg2_table.txt");
                 tmp = readBytesToArray(file);
                 if (tmp.length == 0) {
                     return false;
@@ -1261,7 +1249,7 @@ boolean read_table_to_array(String pieceType) {
             }
         case "es_eo":
             try{
-                File es_eo_file = new File(directory + "es_eo_table.txt");
+                File es_eo_file = new File(tableDirectory + "es_eo_table.txt");
                 tmp = readBytesToArray(es_eo_file);
                 if (tmp.length == 0) {
                     return false;
@@ -1273,7 +1261,7 @@ boolean read_table_to_array(String pieceType) {
             }
         case "eo":
             try{
-                File edges_o_file = new File(directory + "edges_o.txt");
+                File edges_o_file = new File(tableDirectory + "edges_o.txt");
                 tmp = readBytesToArray(edges_o_file);
                 if (tmp.length == 0) {
                     return false;
@@ -1286,7 +1274,7 @@ boolean read_table_to_array(String pieceType) {
             break;
         case "ep":
             try{
-                File edges_p_file = new File(directory + "edges_p.txt");
+                File edges_p_file = new File(tableDirectory + "edges_p.txt");
                 tmp = readBytesToArray(edges_p_file);
                 if (tmp.length == 0) {
                     return false;
@@ -1299,7 +1287,7 @@ boolean read_table_to_array(String pieceType) {
             break;
         case "cop":
             try{
-                File corners_op_file = new File(directory + "corners_op.txt");
+                File corners_op_file = new File(tableDirectory + "corners_op.txt");
                 tmp = readBytesToArray(corners_op_file);
                 if (tmp.length == 0) {
                     return false;
@@ -1312,7 +1300,7 @@ boolean read_table_to_array(String pieceType) {
             break;
         case "co":
             try{
-                File corners_o_file = new File(directory + "corners_o.txt");
+                File corners_o_file = new File(tableDirectory + "corners_o.txt");
                 tmp = readBytesToArray(corners_o_file);
                 if (tmp.length == 0) {
                     return false;
@@ -1325,7 +1313,7 @@ boolean read_table_to_array(String pieceType) {
             break;
         case "es_co":
             try{
-                File es_co_file = new File(directory + "es_co_table.txt");
+                File es_co_file = new File(tableDirectory + "es_co_table.txt");
                 tmp = readBytesToArray(es_co_file);
                 if (tmp.length == 0) {
                     return false;
@@ -1336,7 +1324,7 @@ boolean read_table_to_array(String pieceType) {
                 println("Pruning table doesn't exist... Must create one.");
             }
             try{
-                File es_co_filek = new File(directory + "es_co_tablek.txt");
+                File es_co_filek = new File(tableDirectory + "es_co_tablek.txt");
                 tmp = readBytesToArray(es_co_filek);
                 if (tmp.length == 0) {
                     return false;
@@ -1350,7 +1338,7 @@ boolean read_table_to_array(String pieceType) {
             break;
         case "cp_ms":
             try{
-                File corner_p_ms_file = new File(directory + "corner_p_ms_table.txt");
+                File corner_p_ms_file = new File(tableDirectory + "corner_p_ms_table.txt");
                 tmp = readBytesToArray(corner_p_ms_file);
                 if (tmp.length == 0) {
                     return false;
@@ -1363,7 +1351,7 @@ boolean read_table_to_array(String pieceType) {
             break;
         case "eo_co":
             try{
-                    File eo_co_file = new File(directory + "eo_co_table.txt");
+                    File eo_co_file = new File(tableDirectory + "eo_co_table.txt");
                     tmp = readBytesToArray(eo_co_file);
                     if (tmp.length == 0) {
                         return false;

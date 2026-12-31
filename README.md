@@ -29,7 +29,7 @@ You need [Processing 4](https://processing.org/download/).
 2. Open **dropdown** and select **Human Algorithm**.
 3. Press **Solve**. The log shows `Cube is solved!`.
 
-**The other methods** (Thistlethwaite, Kociemba, Korf and a 2x2x2 solver) are experiments. The first three need pruning tables, and building those currently crashes on a fresh clone.
+**The other methods** (Thistlethwaite, Kociemba, Korf and a 2x2x2 solver) are experiments. For the first three, press **Load Pruning Tables** first. The first load builds the tables and is slow.
 
 **Keys:** press **Help** in the program.
 
