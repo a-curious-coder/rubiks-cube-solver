@@ -48,7 +48,7 @@ void keyPressed() {
         thread("applyAlgorithm");
       break;
     case 's':
-      if(bigTroll()) break;
+      if(bigTroll() || dim != 3) break;
       Cube2 ha = new Cube2(cube);
       ha.imageState();
       // cube.applyAlgorithm(cube.generateScramble(10000));
@@ -63,16 +63,16 @@ void keyPressed() {
       resetCube();
       break;
     case '2':
-      thread("humanAlgorithm");
+      startSolver("humanAlgorithm", 3);
       break;
     case '3':
-      thread("korfsAlgorithm");
+      startSolver("korfsAlgorithm", 3);
       break;
     case '4':
-      thread("thistlethwaiteAlgorithm");
+      startSolver("thistlethwaiteAlgorithm", 3);
       break;
     case '5':
-      thread("kociembaAlgorithm");
+      startSolver("kociembaAlgorithm", 3);
       break;
     case '6':
       println("Testing moves X");

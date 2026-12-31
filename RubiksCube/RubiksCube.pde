@@ -594,59 +594,28 @@ void controlEvent(ControlEvent theEvent) {
 			enterMoves.setValue(" " + moves);
 			break;
 		case 2:
-			println(selected);
+			outputBox.setText(selected + "\n");
 			switch(selected)	{
 				case "Human Algorithm":
-					outputBox.setText("");
-					outputBox.append("Human Algorithm\n");
-					thread("humanAlgorithm");
-					solving = true;
 					method = 1;
+					startSolver("humanAlgorithm", 3);
 					break;
-
 				case "Thistlethwaite's Algorithm":
-					outputBox.setText("");
-					outputBox.append("Thistlethwaite's Algorithm\n");
-					threadRunning = true;
-					thread("thistlethwaiteAlgorithm");
-					threadRunning = false;
-					solving = true;
 					method = 2;
+					startSolver("thistlethwaiteAlgorithm", 3);
 					break;
-
 				case "Kociemba's Algorithm":
-					outputBox.setText("");
-					outputBox.append("Kociemba's Algorithm\n");
-					threadRunning = true;
-					thread("kociembaAlgorithm");
-					threadRunning = false;
-					solving = true;
 					method = 3;
+					startSolver("kociembaAlgorithm", 3);
 					break;
-
 				case "Korf's Algorithm":
-					outputBox.setText("");
-					outputBox.append("Korf's Algorithm\n");
-					threadRunning = true;
-					thread("korfsAlgorithm");
-					threadRunning = false;
-					solving = true;
 					method = 4;
+					startSolver("korfsAlgorithm", 3);
 					break;
-
 				case "God's Algorithm : Pocket Cube":
-					if(dim < 3)	{
-						outputBox.setText("");
-						outputBox.append("God's Algorithm : Pocket Cube\n");
-						threadRunning = true;
-						thread("pocketCubeGodAlgorithm");
-						threadRunning = false;
-						solving = true;
-						method = 5;
-						break;
-					}
-				default:
-					outputBox.setText(selected + "\n");
+					method = 5;
+					startSolver("pocketCubeGodAlgorithm", 2);
+					break;
 			}
 			break;
 		case 3:
@@ -1533,6 +1502,16 @@ void oneMinuteSearchStats()	{
 }
 // End Testing Performance Data Functions
 
+// Every solver starts here. Each method only works on one cube size.
+void startSolver(String solver, int size)	{
+	if(dim != size)	{
+		gPrint("This method only solves a " + size + "x" + size + "x" + size + " cube.");
+		return;
+	}
+	solving = true;
+	thread(solver);
+}
+
 void humanAlgorithm()	{
 	hAlgorithmRunning = true;
 }
@@ -1564,7 +1543,6 @@ void korfsAlgorithm()	{
 	}
 
 void pocketCubeGodAlgorithm()	{
-	if(dim != 2)	return;
 	cube.iSmallSolver();
 	cube.smallDFSSolver.solve();
 }

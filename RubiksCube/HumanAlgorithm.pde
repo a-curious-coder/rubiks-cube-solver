@@ -8,7 +8,6 @@ class HumanAlgorithm {
   String faces = "RLUDFB";
   String[] cols = {"Orange", "Red", "Yellow", "White", "Green", "Blue"};
   boolean nextStep = false;
-  boolean isLargerCube = false;
   boolean solved = false;
   boolean solveStarted = false;
   boolean captionsOn = true;
@@ -16,7 +15,6 @@ class HumanAlgorithm {
   HumanAlgorithm(Cube cube) {
     setColours();
     this.cube = cube;
-    isLargerCube = dim > 3 ? isLargerCube = true : false;
   }
   
   // Responsible for solving the cube and applying the appropriate stage
@@ -27,10 +25,6 @@ class HumanAlgorithm {
     }
     if(testing) captionsOn = false;
     memConsumptionArray.add(Runtime.getRuntime().totalMemory()-Runtime.getRuntime().freeMemory());
-    if (isLargerCube) {
-      print("Larger cube solving coming soon...");
-      return;
-    }
     switch(stage) {
     case 0:
 
