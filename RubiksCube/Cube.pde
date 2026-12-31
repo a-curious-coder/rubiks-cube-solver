@@ -376,6 +376,7 @@ class Cube {
 
 	// Scrambles the cube
 	void scrambleCube() {
+		if(solving)	return;
 		if(bigTroll())	return; // A 1x1x1 cube has no moves
 		scrambling = true;
 		scramble = true;

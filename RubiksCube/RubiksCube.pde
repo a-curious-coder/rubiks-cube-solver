@@ -1508,6 +1508,10 @@ void startSolver(String solver, int size)	{
 		gPrint("This method only solves a " + size + "x" + size + "x" + size + " cube.");
 		return;
 	}
+	if(solving || cube.animating || sequence.size() > 0 || turns.length() > 0)	{
+		gPrint("Wait until the cube stops.");
+		return;
+	}
 	solving = true;
 	thread(solver);
 }
@@ -1523,9 +1527,13 @@ void thistlethwaiteAlgorithm()	{
 		return;
 	}
 	while(sequence.size() > 0 || sequenceRunning)	delay(200);
-	cube.tsolve();
-	cube.thistlethwaite.solve();
+	try	{
+		cube.tsolve();
+		cube.thistlethwaite.solve();
+	} finally	{
+		solving = false;
 	}
+}
 
 void kociembaAlgorithm()	{
 	if(es_co_tablek == null)	{
@@ -1533,18 +1541,30 @@ void kociembaAlgorithm()	{
 		solving = false;
 		return;
 	}
-	cube.optimalSolver();
-	cube.kociembaSolver.solve();
+	try	{
+		cube.optimalSolver();
+		cube.kociembaSolver.solve();
+	} finally	{
+		solving = false;
+	}
 }
 
 void korfsAlgorithm()	{
-	cube.ksolve();
-	cube.ksolve.solve();
+	try	{
+		cube.ksolve();
+		cube.ksolve.solve();
+	} finally	{
+		solving = false;
 	}
+}
 
 void pocketCubeGodAlgorithm()	{
-	cube.iSmallSolver();
-	cube.smallDFSSolver.solve();
+	try	{
+		cube.iSmallSolver();
+		cube.smallDFSSolver.solve();
+	} finally	{
+		solving = false;
+	}
 }
 
 
