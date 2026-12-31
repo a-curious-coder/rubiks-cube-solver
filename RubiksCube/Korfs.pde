@@ -11,7 +11,6 @@ class Korfs {
     Cube2[] fittest; // Idea that the program should track, say, the top 1% of solutions that get close to a solve {determined by an evaluation function to score the cube's state after applying solutions}, and append all combinations of 2-3 moves on top of them to see if the program can 'get lucky' and get a solution that way.
     String t = "    ";
     String solution = "";
-    String directory = "/Users/callummclennan/Desktop/Sync-Folder/rubiks-cube-solver/RubiksCube/";
     String[] printableMoveNames = {"U", "U2", "U'", "L", "L2", "L'", "F", "F2", "F'", "R", "R2", "R'", "B", "B2", "B'", "D", "D2", "D'"};
     Korfs(Cube cube) {
         // Corners will always be 8, regardless of cube size.

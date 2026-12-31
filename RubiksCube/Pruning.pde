@@ -988,12 +988,10 @@ void create_corner_p_ms_table()   {
     // corner_p_ms_table[c.encode_corners_p() * 70 + ms_comb_to_index[c.encode_ms_slice()]] = 0;
     // newStates++;
     totalStates += newStates;
-    // String[] wank = new String[300];
     long start = System.currentTimeMillis();
     println("Generating pruning table \"corner_p_ms_table\"\n");
     println("Depth\tNew\tTotal\tTime\n0\t" + newStates + "\t" + totalStates + "\tN/A");
 
-    int count = 0;
     while(newStates != 0)   {
         newStates = 0;
         for(int i = 0; i < 70; i++)  { // ms-slice
@@ -1005,7 +1003,6 @@ void create_corner_p_ms_table()   {
                     c.decode_ms_slice(ms_index_to_comb.get(i));
                     // Get corner perms from j
                     c.decode_corners_p(j);
-                    int reEncodeJ = c.encode_corners_p();
                     // Test move on resulting cube state
                     c.applyAlgorithm(move);
 
@@ -1017,17 +1014,9 @@ void create_corner_p_ms_table()   {
                     // c.imageState();
 
                     // Combine index
-                    String perms= "";
                     int combined_index = corner_p_index * 70 +  ms_slice_index;
                     // If distance value is default : -1 then set it to depth+1
                     if(corner_p_ms_table[combined_index] == -1)   {
-                        for(int p : c.corners_p)  {
-                            perms += p + ", ";
-                        }
-                        // wank[count] = count + "\t" + i + "\t" + j + "\t" + reEncodeJ + "\t" + move + "\t" + ms_slice_index + "\t" + corner_p_index + "\t\t" + perms;
-                        perms = "";
-                        count++;
-                        // println(count, "\t", move, " ", ms_slice_index, ",  ", j);
                         int result = depth+1;
                         byte bresult = (byte)result;
                         corner_p_ms_table[combined_index] = bresult;
@@ -1036,21 +1025,6 @@ void create_corner_p_ms_table()   {
                 }
             }
         }
-        // try {
-        //     BufferedWriter outputWriter = null;
-        //     outputWriter = new BufferedWriter(new FileWriter(directory+"wank.txt"));
-        //     for (int i = 0; i < wank.length; i++) {
-        //         if(i == 0)  wank[i] = "State\ti\tj\tre_j\tmove\tmsindex\tcornerpindex\tcorner_perms\n" + wank[i];
-        //         // Maybe:
-        //         outputWriter.write(wank[i]+"");
-        //         outputWriter.newLine();
-        //     }
-        //     outputWriter.flush();  
-        //     outputWriter.close(); 
-        // } catch(Exception e) {
-        //     print(e);
-        // }
-        // delay(200000);
         depth++;
         totalStates += newStates;
         long end = System.currentTimeMillis();

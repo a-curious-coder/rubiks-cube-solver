@@ -29,7 +29,7 @@ You need [Processing 4](https://processing.org/download/).
 2. Open **dropdown** and select **Human Algorithm**.
 3. Press **Solve**. The log shows `Cube is solved!`.
 
-**The other methods** (Thistlethwaite, Kociemba, Korf and a 2x2x2 solver) are experiments. For the first three, press **Load Pruning Tables** first. The first load builds the tables and is slow.
+**The other methods** (Thistlethwaite, Kociemba, Korf and a 2x2x2 solver) are experiments. The first three need pruning tables. Open **Open Pruning Checklist**, tick every box except **Edge Permutations**, then press **Load Pruning Tables**. The first load takes about 6 minutes. Edge Permutations is optional and takes far longer. Long scrambles can still take minutes to solve.
 
 **Keys:** press **Help** in the program.
 

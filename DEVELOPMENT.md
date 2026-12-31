@@ -212,7 +212,7 @@ The human method against Korf's algorithm, measured in 2021. The dissertation ha
 
 ### How can the 'puzzle instance' difficulty be changed?
 
-By adding or subtracting [cubies](https://www.yourdictionary.com/cubie) to the overall Rubik's cube; increasing the difficulty and increasing the time in solving the puzzle.
+By adding or subtracting cubies to the overall Rubik's cube; increasing the difficulty and increasing the time in solving the puzzle.
 
 The first goal is to create an emulator of the puzzle game in question (Rubik's Cube) in order to be able to work on writing an algorithm for a computer to use in order to solve it. I've chosen [Processing Java](https://en.wikipedia.org/wiki/Processing_(programming_language)) as the language for the creation of this project as I already have some experience using this language. I started off using the [Processing IDE](https://processing.org/) but I discovered random bugs/issues when trying to debug/run my program which greatly lagged my computer so I switched over to using VSCode (a code editor) and imported the java-processing libraries in order for me to debug/run my program (performance has been much better since).
 
