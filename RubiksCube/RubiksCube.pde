@@ -1559,6 +1559,8 @@ void korfsAlgorithm()	{
 }
 
 void pocketCubeGodAlgorithm()	{
+	// Changing the cube size drops the rotations that this solver needs
+	if(allMoves.size() == availableMoves)	initialiseWholeCubeRotations();
 	try	{
 		cube.iSmallSolver();
 		cube.smallDFSSolver.solve();
